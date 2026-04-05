@@ -1,0 +1,231 @@
+:root {
+  --pry-color: #017a7a;
+  --color-success: #00bf8e;
+  --color-error: #ff4d4d;
+  --color-warning: #f7c94b;
+  --color-error-variant: #ff9999;
+  --color-white: #fff;
+  --color-light: rgba(255, 255, 255, 0.7);
+  --color-black: #000;
+  --color-bg: #172929;
+  --color-bg1: #245454;
+  --color-bg2: #273d3d;
+
+
+  --container-width-lg: 80%;
+  --container-width-md: 90%;
+  --container-width-sm: 94%;
+
+
+  --heading-font: 'Josefin Sans', sans-serif;
+  --body-font: 'Oxygen', sans-serif;
+
+  --transition: all 0.4s ease;
+}
+
+
+/* ========== achievements section ========== */
+.about__achievements {
+  margin-top: 3rem;
+}
+
+.about__achievements-container {
+
+  display: grid;
+  grid-template-columns: 35% 60%;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about__achievements-right>p {
+  margin: 1.6rem 0 2.5rem;
+}
+
+.achievements__Cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.achievement__card {
+  background: var(--color-bg1);
+  padding: 1.6rem;
+  border-radius: 1rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.achievement__card:hover {
+  background: var(--color-bg2);
+  box-shadow: 0 3rem 3rem rgba(0, 0, 0, 0.3);
+}
+
+.achievement__icon {
+  background: var(--color-error);
+  padding: 0.6rem 1.2rem;
+  border-radius: 1rem;
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+.achievement__card:nth-child(2) .achievement__icon {
+  background: var(--color-success);
+}
+
+.achievement__card:nth-child(3) .achievement__icon {
+  background: var(--pry-color);
+}
+
+.achievement__card p {
+  margin-top: 1rem;
+}
+
+/* ========== teams section ========== */
+
+.team {
+  background: var(--color-bg1);
+  box-shadow: inset 0 0 3rem rgba(0, 0, 0, 0.5);
+}
+
+.team__container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.team__member {
+  background: var(--color-bg2);
+  position: relative;
+  padding: 2rem;
+  border-radius: 0.8rem;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.team__member-socials {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: -100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--pry-color);
+  padding: 0.6rem;
+  border-radius: 1rem 0 0 1rem;
+  opacity: 0;
+  transition: var(--transition);
+  box-shadow: -2rem 0 2rem rgba(0, 0, 0, 0.3);
+  gap: 0.2rem;
+}
+
+.team__member-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: var(--transition);
+  /* font-size: 1.3rem; */
+}
+
+.team__member-socials a:hover {
+  color: var(--color-bg);
+  background: var(--color-white);
+
+}
+
+.team__member:hover .team__member-socials {
+  right: 0;
+  opacity: 1;
+}
+
+.team__member:hover {
+  box-shadow: 0 2rem 2rem rgba(0, 0, 0, 0.3);
+  transform: translateY(-0.4rem);
+  background: transparent;
+  border-color: var(--pry-color);
+}
+
+.team__member-image {
+  height: 15rem;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+
+.team__member-image img {
+  filter: saturate(0);
+  height: 100%;
+}
+
+.team__member:hover img {
+  filter: saturate(1);
+}
+
+.team-member-info * {
+  text-align: center;
+  margin-top: 1.4rem;
+}
+
+.team-member-info {
+  margin-top: auto;
+}
+
+/* media queries (tab) */
+@media screen and (max-width: 1024px) {
+  .about__achievements {
+    margin-top: 2rem;
+  }
+
+  .about__achievements-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 4rem;
+  }
+
+  .about__achievements-left {
+    width: 80%;
+    margin: 0 auto;
+
+  }
+
+  .team__container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .team__member {
+    padding: 1rem;
+  }
+}
+
+/* media queries (mobile phone) */
+@media screen and (max-width: 600px) {
+  .achievements__Cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+  }
+
+  .team__container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.7rem;
+  }
+
+  .team__member {
+    padding: 0.4rem;
+    border-radius: 0;
+  }
+
+  .team__member-image {
+    border-radius: 0;
+  }
+
+  .team__member p {
+    margin-bottom: 1rem;
+  }
+}

@@ -1,0 +1,25 @@
+:root {
+  --pry-color: #017a7a;
+  --color-success: #00bf8e;
+  --color-error: #ff4d4d;
+  --color-warning: #f7c94b;
+  --color-error-variant: #ff9999;
+  --color-white: #fff;
+  --color-light: rgba(255, 255, 255, 0.7);
+  --color-black: #000;
+  --color-bg: #172929;
+  --color-bg1: #245454;
+  --color-bg2: #273d3d;
+
+
+  --container-width-lg: 80%;
+  --container-width-md: 90%;
+  --container-width-sm: 94%;
+
+
+  --heading-font: 'Josefin Sans', sans-serif;
+  --body-font: 'Oxygen', sans-serif;
+
+  --transition: all 0.4s ease;
+}
+
